@@ -36,29 +36,25 @@ export async function audioEncode(
     format: outputFormat,
     target: new BufferTarget({
       onFinalize: async (buffer) => {
-        progress(0.99, -1) // how to signal upload progress - negative second arg
-        await fetch(direct.data.url, {
-          method: "PUT",
-          headers: { "Content-Type": outputMimeType },
-          body: buffer,
-        })
-
-        // I'm skipping this for now, simply because while it "worked", it didn't
-        // achieve what I wanted, which was showing upload progress. I'm not going
-        // to troubleshoot it now because I'm still only in local dev and the
-        // progress may simply be going past too fast.
-        // const xhr = new XMLHttpRequest()
-        // return new Promise((resolve, reject) => {
-        //   xhr.onload = () => resolve()
-        //   xhr.onerror = () => reject(xhr.response ?? new Error("Network error"))
-        //   xhr.onabort = () => reject(new Error("Cancelled"))
-        //   xhr.upload.addEventListener("progress", (e) =>
-        //     progress(e.loaded / e.total, -1),
-        //   )
-        //   xhr.open("PUT", direct.data.url)
-        //   xhr.setRequestHeader("Content-Type", outputMimeType)
-        //   xhr.send(buffer)
+        progress(0.0, -1) // how to signal upload progress - negative second arg
+        // await fetch(direct.data.url, {
+        //   method: "PUT",
+        //   headers: { "Content-Type": outputMimeType },
+        //   body: buffer,
         // })
+
+        const xhr = new XMLHttpRequest()
+        return new Promise((resolve, reject) => {
+          xhr.onload = () => resolve(true)
+          xhr.onerror = () => reject(xhr.response ?? new Error("Network error"))
+          xhr.onabort = () => reject(new Error("Cancelled"))
+          xhr.upload.addEventListener("progress", (e) =>
+            progress(e.loaded / e.total, -1),
+          )
+          xhr.open("PUT", direct.data.url)
+          xhr.setRequestHeader("Content-Type", outputMimeType)
+          xhr.send(buffer)
+        })
       },
     }),
   })
