@@ -72,10 +72,26 @@ def list_setlists() -> Forbidden | SetlistList:
 
     with db.connect() as conn:
         curs = conn.execute(
+            "WITH recording_counts AS ("
+            "  SELECT"
+            "    setlist_recordings.setlist_id,"
+            "    count(DISTINCT setlist_recordings.id) AS num_recordings,"
+            "    count(setlist_recording_marks.id) AS num_marks"
+            "  FROM setlist_recordings"
+            "  LEFT JOIN setlist_recording_marks"
+            "  ON setlist_recordings.id = setlist_recording_marks.recording_id"
+            "  GROUP BY setlist_recordings.setlist_id"
+            ") "
             "SELECT"
             "    id, leader_name, service_date, tags, title, participants,"
-            "    created_on, creator_id "
+            "    CASE"
+            "       WHEN recording_counts.num_marks > 0 THEN 'marked'"
+            "       WHEN recording_counts.num_recordings > 0 THEN 'uploaded'"
+            "       ELSE NULL"
+            "    END AS recording,"
+            "    music_packet_object_id, created_on, creator_id "
             "FROM setlists "
+            "LEFT JOIN recording_counts ON setlists.id = recording_counts.setlist_id "
             "ORDER BY service_date DESC",
             output=Setlist,
         )
@@ -114,10 +130,28 @@ def get_setlist(setlist_id: str) -> Forbidden | NotFound | Setlist:
 
     with db.connect() as conn:
         curs = conn.execute(
+            "WITH recording_counts AS ("
+            "  SELECT"
+            "    setlist_recordings.setlist_id,"
+            "    count(DISTINCT setlist_recordings.id) AS num_recordings,"
+            "    count(setlist_recording_marks.id) AS num_marks"
+            "  FROM setlist_recordings"
+            "  LEFT JOIN setlist_recording_marks"
+            "  ON setlist_recordings.id = setlist_recording_marks.recording_id"
+            "  WHERE setlist_recordings.setlist_id = :setlist_id"
+            "  GROUP BY setlist_recordings.setlist_id"
+            ") "
             "SELECT"
             "  id, leader_name, service_date, tags, title, participants,"
+            "  CASE"
+            "     WHEN recording_counts.num_marks > 0 THEN 'marked'"
+            "     WHEN recording_counts.num_recordings > 0 THEN 'uploaded'"
+            "     ELSE NULL"
+            "  END AS recording,"
             "  music_packet_object_id, created_on, creator_id "
-            "FROM setlists WHERE id = :setlist_id",
+            "FROM setlists "
+            "LEFT JOIN recording_counts ON setlists.id = recording_counts.setlist_id "
+            "WHERE id = :setlist_id",
             {"setlist_id": setlist_id},
             output=Setlist,
         )

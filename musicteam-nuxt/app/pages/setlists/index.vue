@@ -43,6 +43,17 @@
       <template #tags="{ row }">
         <span v-for="tag in row.tags" :key="tag" class="spn-tag">{{ tag }}</span>
       </template>
+      <template #recording="{ row }">
+        <Icon
+          v-if="row.recording"
+          :name="
+            row.recording === 'uploaded'
+              ? 'solar-record-circle-line-duotone'
+              : 'solar:record-circle-bold'
+          "
+          class="text-blue-700 text-2xl"
+        />
+      </template>
     </MtTable>
   </div>
 </template>
@@ -63,8 +74,13 @@ const allColumns: TableColumn[] = [
   { name: "service-date", title: "Service Date" },
   { name: "leader", title: "Leader" },
   { name: "title", title: "Title", active: window.innerWidth > 400 },
-  { name: "team", title: "Participants" },
+  { name: "team", title: "Participants", active: window.innerWidth > 500 },
   { name: "tags", title: "Tags", active: window.innerWidth > 800 },
+  {
+    name: "recording",
+    title: window.innerWidth > 1024 ? "Recording" : "Rec",
+    active: window.innerWidth > 800,
+  },
 ]
 
 const columns = computed(() => allColumns.filter((c) => c.active ?? true))

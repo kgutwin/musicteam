@@ -2739,6 +2739,15 @@ components:
           - type: 'null'
           default: null
           title: Music Packet Object Id
+        recording:
+          anyOf:
+          - enum:
+            - uploaded
+            - marked
+            type: string
+          - type: 'null'
+          default: null
+          title: Recording
       required:
       - leader_name
       - id

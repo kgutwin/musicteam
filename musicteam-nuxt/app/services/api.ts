@@ -416,6 +416,11 @@ export interface Setlist {
    * @default null
    */
   music_packet_object_id?: string | null;
+  /**
+   * Recording
+   * @default null
+   */
+  recording?: "uploaded" | "marked" | null;
 }
 
 /** SetlistInfo */

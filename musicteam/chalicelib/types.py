@@ -330,6 +330,7 @@ class UpdateSetlist(_ReplacementModel):
 
 class Setlist(_CoreModel, NewSetlist):
     music_packet_object_id: str | None = None
+    recording: Literal["uploaded", "marked"] | None = None
 
 
 class SetlistList(BaseModel):
