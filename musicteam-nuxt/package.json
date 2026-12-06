@@ -54,7 +54,7 @@
     "eslint": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "patch-package": "^8.0.1",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "swagger-typescript-api": "^13.15.0",
     "typescript": "^5.9.3",
     "vite-plugin-version-mark": "^0.2.2",
