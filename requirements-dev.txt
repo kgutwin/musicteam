@@ -1,5 +1,5 @@
 chalice==1.34.0
-black==26.10.1
+black==26.12.0
 mypy==2.4.0
 pytest==9.2.0
 syrupy==7.0.3
