@@ -3,7 +3,7 @@ black==26.12.0
 mypy==2.4.0
 pytest==9.2.0
 syrupy==7.0.3
-psycopg==3.3.9
+psycopg==3.3.10
 PyYAML==6.0.4
 types-psutil==7.2.2.20261206
 types-requests-oauthlib==2.0.0.20261006
