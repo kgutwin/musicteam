@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@iconify-json/ri": "^1.2.10",
-    "@iconify-json/solar": "^1.2.15",
+    "@iconify-json/solar": "^1.2.18",
     "@iconify-json/svg-spinners": "^1.2.4",
     "@nuxt/nitro-server": "^4.7.1",
     "@tailvue/nuxt": "^1.0.0",
